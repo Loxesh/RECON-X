@@ -1,4 +1,4 @@
-
+﻿
 # RECON X - File Inventory
 
 **Last Updated:** 26 November 2026
@@ -468,4 +468,27 @@ backend/tests/test_header_mapping.py	Header mapping, source-specific aliases, am
 | backend/tests/test_risk_agent.py | Risk Agent policy and output tests |
 | backend/tests/test_validation_agent.py | Validation Agent evidence and read-only tests |
 
+- No new API endpoints or application environment variables introduced.
+## Chapter 39 Additions - Reporting and Communication Agents
+
+| File | Purpose |
+|---|---|
+| backend/app/agents/reporting_agent/__init__.py | Reporting Agent package exports |
+| backend/app/agents/reporting_agent/schemas.py | Reporting input, verified figures and output schemas |
+| backend/app/agents/reporting_agent/agent.py | Builds report datasets from verified aggregates and audit references |
+| backend/app/agents/communication_agent/__init__.py | Communication Agent package exports |
+| backend/app/agents/communication_agent/schemas.py | Communication request and output schemas |
+| backend/app/agents/communication_agent/agent.py | Validates and queues approved communications |
+| backend/app/agents/communication_agent/delivery_adapters.py | Notification delivery adapter registry |
+| backend/app/agents/communication_agent/delivery_service.py | Leased notification delivery and outcome handling |
+| backend/app/agents/communication_agent/notification_setup.py | Notification tool and outbox setup |
+| backend/app/repositories/notification_outbox.py | Tenant-scoped, idempotent notification outbox with retry and lease handling |
+| backend/tests/test_reporting_agent.py | Reporting Agent tests |
+| backend/tests/test_communication_agent.py | Communication Agent tests |
+| backend/tests/test_notification_outbox.py | Notification outbox tests |
+| backend/tests/test_chapter39_delivery_integration.py | Reporting and delivery integration tests |
+
+- Reporting figures are derived from verified aggregates; the agent does not perform financial calculations.
+- Communication uses the approved notification outbox and registered delivery adapters.
+- Notification delivery supports idempotency, lease ownership and bounded retries.
 - No new API endpoints or application environment variables introduced.
