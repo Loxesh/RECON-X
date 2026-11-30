@@ -44,7 +44,8 @@
 | 35 | Agent base class and tool permission registry | Implemented, verified and pushed; 10 focused tests and 457 full-suite tests passed; commit a1b3e16 | Completed |
 | 36 | Data and Research Agents | Implemented, verified and pushed; 6 focused tests and 463 full-suite tests passed; commit b73a281 | Completed |
 | 37 | Matching and Investigation Agents | Implemented and verified; 469 full-suite tests passed; implementation commit c2e5a0a pushed | Completed |
-| 38-39 | Risk, Validation, Reporting and Communication Agents | Pending implementation and verification | Not Started |
+| 38 | Risk and Validation Agents | Implemented and verified; documentation/Git closure pending | In Progress |
+| 39 | Reporting and Communication Agents | Implemented, verified and pushed; commit 02285d4 | Completed |
 | 40-42 | Workers and reporting | Pending implementation and verification | Not Started |
 | 43-46 | Frontend | Pending implementation and verification | Not Started |
 | 47-48 | Integration | Pending implementation and verification | Not Started |
