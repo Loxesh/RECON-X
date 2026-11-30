@@ -454,3 +454,18 @@ backend/tests/test_header_mapping.py	Header mapping, source-specific aliases, am
 | backend/app/agents/investigation_agent/agent.py | Evidence-backed LLM investigation |
 | backend/tests/test_matching_agent.py | Matching Agent tests |
 | backend/tests/test_investigation_agent.py | Investigation Agent tests |
+
+## Chapter 38 Additions - Risk and Validation Agents
+
+| File | Purpose |
+|---|---|
+| backend/app/agents/risk_agent/__init__.py | Risk Agent package exports |
+| backend/app/agents/risk_agent/schemas.py | Risk Agent input and output schemas |
+| backend/app/agents/risk_agent/agent.py | Deterministic policy-based risk classification |
+| backend/app/agents/validation_agent/__init__.py | Validation Agent package exports |
+| backend/app/agents/validation_agent/schemas.py | Validation Agent input and output schemas |
+| backend/app/agents/validation_agent/agent.py | Read-only evidence and result validation |
+| backend/tests/test_risk_agent.py | Risk Agent policy and output tests |
+| backend/tests/test_validation_agent.py | Validation Agent evidence and read-only tests |
+
+- No new API endpoints or application environment variables introduced.

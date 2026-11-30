@@ -854,3 +854,15 @@
 - Focused and full backend verification: 469 passed, 1 existing warning.
 - Implementation commit c2e5a0a pushed to origin/main.
 - Documentation closure is being recorded in this milestone.
+
+## Chapter 38 Verification - Risk and Validation Agents
+
+- Workbook source: Chapter 38, page 51.
+- Implemented the Risk Agent with policy-threshold-based risk classification.
+- Risk rationale is optional; risk classification remains deterministic.
+- Implemented the read-only Validation Agent for evidence, tenant ownership, risk-policy consistency and report-total checks.
+- Validation Agent cannot mutate source records.
+- Focused Chapter 38 tests: 15 passed.
+- Full backend test suite: 484 passed, 1 existing Starlette/httpx deprecation warning.
+- No new API endpoints or application environment variables introduced.
+- Implementation and tests verified; documentation and Git closure are being recorded in this milestone.
