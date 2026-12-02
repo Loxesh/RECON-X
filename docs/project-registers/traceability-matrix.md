@@ -1,6 +1,6 @@
-# RECON X - Requirements Traceability Matrix
+﻿# RECON X - Requirements Traceability Matrix
 
-**Last Updated:** 27 November 2026
+**Last Updated:** 2 December 2026
 
 ## Chapter 33 - Prompt Registry and Structured Output
 
@@ -70,3 +70,18 @@
 - Tenant isolation verified at query-construction level; live MongoDB integration isolation was not claimed.
 - Git implementation and documentation milestone: b73a281, pushed to origin/main and verified.
 - Official Chapter 36 status: Completed.
+## Chapter 43 - Cost Tracking and Budgets
+
+| Requirement | Implementation | Verification |
+|---|---|---|
+| Track provider/model usage, tokens and latency | TokenTracker and existing LLMUsageRecorder | Mock provider runtime verification and cost tracking tests |
+| Calculate estimated cost | CostCalculator with explicit provider/model rates | Decimal calculation and estimate-label tests |
+| Track spend by organization and job | BudgetManager and tenant-scoped MongoDB queries | Budget persistence tests and runtime verification |
+| Support budget thresholds and alerts | BudgetManager warning events | Runtime warning threshold verification |
+| Stop optional LLM calls at budget limit | LLMGateway optional-call preflight | Runtime verification confirms optional call is blocked |
+| Persist budget policies | llm_budgets collection and compound index | Index creation and persistence tests |
+
+**Verification:** 17 focused tests passed; full backend suite: 622 passed, 1 warning. Runtime checks passed.
+
+**Limitations:** Real-provider pricing requires approved rate configuration. Cost figures are estimates. Alert delivery is logging-based, not a durable notification workflow.
+

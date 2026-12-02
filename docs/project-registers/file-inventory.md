@@ -1,7 +1,7 @@
 ﻿
 # RECON X - File Inventory
 
-**Last Updated:** 26 November 2026
+**Last Updated:** 2 December 2026
 
 ## Root Structure
 
@@ -492,3 +492,34 @@ backend/tests/test_header_mapping.py	Header mapping, source-specific aliases, am
 - Communication uses the approved notification outbox and registered delivery adapters.
 - Notification delivery supports idempotency, lease ownership and bounded retries.
 - No new API endpoints or application environment variables introduced.
+## Chapter 43 Additions - Cost Tracking and Budgets
+
+| File | Purpose |
+|---|---|
+| backend/app/cost/__init__.py | Cost tracking package exports |
+| backend/app/cost/token_tracker.py | Tracks provider/model token usage, latency and estimated cost through the existing LLM usage recorder |
+| backend/app/cost/cost_calculator.py | Calculates estimated provider/model costs using explicitly configured token rates and Decimal arithmetic |
+| backend/app/cost/budget_manager.py | Tenant- and job-scoped LLM budget policies, spend checks and budget warning events |
+| backend/app/models/llm_budget.py | MongoDB budget policy document model |
+| backend/scripts/create_budget_indexes.py | Creates and verifies the tenant/job budget policy index |
+| backend/tests/test_cost_tracking.py | Token tracking, cost calculation and budget enforcement tests |
+| backend/tests/test_budget_persistence.py | Budget policy persistence and tenant/job scope tests |
+
+### Modified Existing Files
+
+| File | Change |
+|---|---|
+| backend/app/llm/gateway.py | Added optional token tracking and budget preflight enforcement while preserving existing gateway usage |
+| backend/app/llm/__init__.py | Added lazy exports to avoid circular imports |
+| backend/app/main.py | Initializes cost tracking, budget management and gateway integration during application lifespan |
+
+### Chapter 43 Notes
+
+- Cost values are estimates, not provider-billed amounts.
+- Provider pricing must be explicitly configured; no real provider rates are invented or hardcoded.
+- The mock provider uses an explicit zero-cost test configuration.
+- Optional LLM calls are blocked when the configured budget is exhausted.
+- Required LLM calls are not blocked by the optional-call budget check.
+- Budget alert handling currently logs warning events; durable alert delivery is not implemented.
+- No new HTTP endpoints or application environment variables were introduced.
+

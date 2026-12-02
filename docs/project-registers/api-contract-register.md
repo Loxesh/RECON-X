@@ -1,7 +1,7 @@
-
+﻿
 # RECON X - API Contract Register
 
-**Last Updated:** 26 November 2026
+**Last Updated:** 2 December 2026
 
 ## Implemented Endpoints
 
@@ -243,7 +243,7 @@ These API groups remain planned for subsequent implementation chapters:
 - Schema definitions do not mean their corresponding HTTP endpoints are already available.
 - Reconciliation, investigation, reporting and frontend API integration will be implemented in their designated workbook chapters.
 
-## Chapter 23 � Matching Contracts
+## Chapter 23 ï¿½ Matching Contracts
 
 - Defined internal matching input and output schemas.
 - Defined matching outcomes, rule identifiers and evidence structures.
@@ -349,3 +349,15 @@ These API groups remain planned for subsequent implementation chapters:
 - Both agents are internal components; the matching agent delegates to the deterministic engine.
 - Investigation uses the existing LLM gateway and evidence guardrails.
 - Human in the Loop decision authority remains unchanged.
+
+## Chapter 43 - Cost Tracking and Budgets
+
+- No HTTP endpoints or public API contracts introduced.
+- Cost tracking and budget enforcement are internal application services.
+- Usage records reuse the existing `llm_usage` collection.
+- Budget policies are persisted separately in `llm_budgets`.
+- Budget policy lookups are tenant-scoped and support job-specific overrides.
+- Estimated costs are labelled as estimates and use explicitly configured provider/model rates.
+- Optional LLM calls are safely blocked when the applicable budget is exhausted.
+- Budget warnings are currently emitted through application logging.
+

@@ -1,7 +1,7 @@
-
+﻿
 # RECON X - Environment Variables Register
 
-**Last Updated:** 26 November 2026
+**Last Updated:** 2 December 2026
 
 ## Current Status
 
@@ -122,3 +122,9 @@ Real credentials remain only in the ignored local .env file.
 - No new environment variables introduced.
 - Existing LLM gateway configuration is reused.
 - Investigation usage context is injected; no pricing configuration was added.
+
+## Chapter 43 - Cost Tracking and Budgets
+
+- No new application environment variables introduced.
+- Provider/model pricing rates are supplied through application configuration/injection; no real provider pricing defaults are assumed.
+

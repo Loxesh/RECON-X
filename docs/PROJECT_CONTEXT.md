@@ -1,7 +1,7 @@
 ﻿
 # RECON X Ã¢â‚¬â€œ Project Context
 
-**Last Updated:** 27 November 2026
+**Last Updated:** 2 December 2026
 
 ## 1. Project Overview
 
@@ -305,3 +305,21 @@ Do not mark a chapter complete until implementation, verification, documentation
 - No new API endpoints, database collections or environment variables.
 - Implementation commit: c2e5a0a.
 - Current official completion after documentation closure: 37/52.
+
+## Chapter 43 - Cost Tracking and Budgets
+
+Chapter 43 implementation and verification completed.
+
+- Added provider/model token usage tracking, latency tracking and estimated cost calculation.
+- Added tenant/job-scoped budget policy persistence and budget enforcement.
+- Reused the existing LLM usage persistence collection.
+- Added the `llm_budgets` collection and its organization/job compound index.
+- Integrated tracking and optional-call budget checks into the LLM gateway.
+- No new API endpoints or environment variables introduced.
+- Focused tests: 17 passed.
+- Full backend suite: 622 passed, 1 warning.
+- Runtime verification: passed.
+- Cost values are estimates. Real provider pricing must be explicitly configured.
+- Budget warning delivery is currently logging-based.
+
+
